@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beasley Group | Heavy-Duty Wood Products (Design Draft)</title>
+<meta name="description" content="Vertically integrated forest products company since 1968. Crane mats, cross ties, grade lumber, flooring, veneer, pellets and more.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3efe6;--ink:#12150f;--org:#ff5a1f;--grn:#1d5c3a;--tan:#e4d9c3;--hd:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--bd:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--bd);overflow-x:hidden}
+a{color:inherit;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;background:rgba(243,239,230,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(18,21,15,.1)}
+.logo{font:800 22px var(--hd);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;background:var(--ink);display:grid;place-items:center}.logo i::after{content:"";width:8px;height:8px;background:var(--org)}
+nav ul{display:flex;gap:6px;list-style:none;align-items:center;font-weight:500}
+nav>ul>li>a{padding:10px 14px;border-radius:99px;transition:background .25s}
+nav>ul>li>a:hover{background:var(--tan)}
+.has{position:relative}
+.mega{position:absolute;top:100%;right:-120px;width:min(760px,90vw);display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:26px;background:var(--ink);color:var(--paper);border-radius:14px;opacity:0;visibility:hidden;transform:translateY(10px);transition:.3s}
+.has:hover .mega,.has:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.mega b{display:block;font:700 15px var(--hd);color:var(--org);margin-bottom:8px}
+.mega a{display:block;padding:3px 0;font-size:15px;opacity:.85;transition:.2s}.mega a:hover{opacity:1;padding-left:6px}
+.btn{display:inline-block;background:var(--org);color:#fff;padding:13px 26px;border-radius:99px;font-weight:700;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(255,90,31,.35)}
+.btn.dk{background:var(--ink)}.btn.out{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.out:hover{background:var(--ink);color:var(--paper)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:3vw;padding:120px 4vw 60px}
+h1{font:800 clamp(46px,7.2vw,112px)/.94 var(--hd);letter-spacing:-.045em}
+h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+h1 i{display:block;font-style:normal;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--n)*.12s + .15s)}
+h1 em{font-style:normal;color:var(--org)}
+@keyframes up{to{transform:none}}
+.lede{max-width:50ch;margin:26px 0 32px;font-size:19px;opacity:0;animation:fd 1s .9s forwards}
+.btns{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fd 1s 1.1s forwards}
+@keyframes fd{to{opacity:1}}
+.stage{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 55%,var(--tan),transparent 68%)}
+.stage svg,.ill svg{width:100%;height:100%;overflow:visible}
+svg polygon{stroke:rgba(18,21,15,.28);stroke-width:.7;stroke-linejoin:round}
+.lay{transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.stage .lay{animation:drop .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*.11s + .3s)}
+@keyframes drop{from{transform:translateY(-160px);opacity:0}}
+.stage .lay:hover{transform:translateY(-16px)}
+.tag{position:absolute;right:2%;bottom:6%;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:14px}.tag b{color:var(--org)}
+.mq{overflow:hidden;background:var(--ink);color:var(--paper);padding:18px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 38s linear infinite}.mq:hover div{animation-play-state:paused}
+.mq span{font:700 22px var(--hd);margin:0 26px}.mq span::after{content:"";display:inline-block;width:9px;height:9px;background:var(--org);margin-left:52px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 4vw}
+h2{font:800 clamp(38px,5.4vw,80px)/.98 var(--hd);letter-spacing:-.04em;max-width:15ch;margin-bottom:16px}
+.sub{max-width:56ch;opacity:.75;margin-bottom:48px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.tile{position:relative;overflow:hidden;border-radius:20px;padding:30px;background:var(--tan);display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:340px;transition:transform .4s,box-shadow .4s}
+.tile:nth-child(1){grid-column:span 7;background:#e9d7b5}.tile:nth-child(2){grid-column:span 5;background:#dfe3d2}.tile:nth-child(3){grid-column:span 5;background:#ecd2bf}.tile:nth-child(4){grid-column:span 7;background:#d9d3c2}
+.tile:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(18,21,15,.16)}
+.tile h3{font:800 clamp(26px,2.8vw,40px)/1 var(--hd);letter-spacing:-.03em;margin-bottom:10px}
+.tile p{font-size:15px;opacity:.78;margin-bottom:16px}
+.tile ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tile li a{display:block;padding:7px 14px;border-radius:99px;background:rgba(18,21,15,.08);font-size:14px;font-weight:500;transition:.2s}
+.tile li a:hover{background:var(--ink);color:var(--paper)}
+.tile .ill{align-self:end;transition:transform .5s}.tile:hover .ill{transform:scale(1.06) rotate(-2deg)}
+.tile:hover .lay{transform:translateY(calc(var(--d)*-3px))}
+.hs{height:420vh;background:var(--ink);color:var(--paper);padding:0}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.pin h2{padding:0 4vw;margin:0;max-width:none}
+.htrack{display:flex;gap:22px;padding:0 4vw;will-change:transform}
+.seg{flex:0 0 min(72vw,520px);height:min(52vh,420px);border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--b),var(--c)}
+.seg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,21,15,.82),transparent 62%)}
+.seg>*{position:relative;z-index:1}.seg h3{font:800 clamp(34px,4vw,54px)/1 var(--hd);letter-spacing:-.03em;margin-bottom:8px}.seg p{opacity:.85;max-width:38ch;font-size:16px}
+.seg small{position:absolute;top:24px;left:30px;z-index:1;font:700 15px var(--hd);color:var(--org)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);background:var(--org);color:#fff;padding:0}
+.nums div{padding:50px 4vw;border-right:1px solid rgba(255,255,255,.35)}.nums div:last-child{border:0}
+.nums b{display:block;font:800 clamp(52px,7.4vw,112px)/1 var(--hd);letter-spacing:-.05em}.nums span{font-weight:700}
+.rc{display:grid;grid-template-columns:260px 1fr;gap:5vw}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tabs button{text-align:left;border:0;background:none;padding:14px 18px;border-radius:12px;font:700 20px var(--hd);cursor:pointer;color:var(--ink);transition:.25s}
+.tabs button small{display:block;font:400 13px var(--bd);opacity:.6}
+.tabs button:hover{background:var(--tan)}.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.list a{display:flex;justify-content:space-between;align-items:center;padding:20px 8px;border-bottom:1px solid rgba(18,21,15,.18);font:700 clamp(22px,2.6vw,34px) var(--hd);letter-spacing:-.02em;position:relative;overflow:hidden;transition:padding .35s,color .35s}
+.list a::before{content:"";position:absolute;inset:0;background:var(--org);transform:translateX(-101%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.list a:hover{padding-left:28px;color:#fff}.list a:hover::before{transform:none}
+.list a::after{content:"+";font-weight:500}
+.list{animation:fd .5s both}
+.quote{background:var(--tan)}
+.qg{display:grid;grid-template-columns:1fr 1.15fr;gap:6vw}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--paper);padding:30px;border-radius:20px}
+form .w{grid-column:1/-1}
+label{font-weight:700;font-size:14px}
+input,select{width:100%;margin-top:6px;padding:14px;border:2px solid rgba(18,21,15,.15);border-radius:10px;background:#fff;font:inherit;color:var(--ink);transition:border-color .2s}
+input:focus,select:focus{border-color:var(--org);outline:0}
+#rt{font-weight:700;color:var(--grn)}
+#ok{font-weight:700;min-height:1.5em}
+form button{border:0;cursor:pointer;font:700 17px var(--bd);justify-self:start}
+footer{background:var(--ink);color:var(--paper);padding:70px 4vw 36px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:5vw}
+footer .logo{margin-bottom:14px;font-size:30px}
+footer p{opacity:.7;font-size:15px}.note{grid-column:1/-1;border-top:1px solid rgba(243,239,230,.15);padding-top:20px;font-size:13px;opacity:.55}
+.rv{opacity:0;transform:translateY(44px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){nav>ul>li:not(:last-child){display:none}.hero,.qg,.rc,footer{grid-template-columns:1fr}.tile{grid-column:span 12!important;grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.tabs{flex-direction:row;overflow:auto}.hero{padding-top:110px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 i,.lede,.btns{opacity:1;transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#top"><i></i>Beasley Group</a>
+<ul><li class="has"><a href="#cats" tabindex="0">Products</a><div class="mega" id="mega"></div></li><li><a href="#chain">Companies</a></li><li><a href="#resources">Resources</a></li><li><a class="btn" href="#quote">Request a Quote</a></li></ul></nav>
+
+<header class="hero" id="top">
+<div>
+<h1 aria-label="Heavy-duty wood products, grown and made by one company."><span><i style="--n:0">Heavy-duty</i></span><span><i style="--n:1"><em>wood products,</em></i></span><span><i style="--n:2">grown and made</i></span><span><i style="--n:3">by one company.</i></span></h1>
+<p class="lede">Since 1968, Beasley Group has built a continuous supply chain from owning land and growing timber to producing crane mats, lumber, flooring and renewable energy for customers in the USA, Canada, Europe and Asia.</p>
+<div class="btns"><a class="btn" href="#quote">Request a Quote</a><a class="btn out" href="#cats">Browse Products</a></div>
+</div>
+<div class="stage" id="stage"><div class="tag"><b>Crane mats</b> built layer by layer. Hover to lift.</div></div>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="cats">
+<h2 class="rv">Shop by category</h2>
+<p class="sub rv">Twelve product lines in four clear categories. Pick one, and your quote request starts with the right product already selected.</p>
+<div class="bento rv" id="bento"></div>
+</section>
+
+<section class="hs" id="chain">
+<div class="pin"><h2>One chain, five segments</h2><div class="htrack" id="htrack"></div></div>
+</section>
+
+<div class="nums rv">
+<div><b class="num" data-to="1968">0</b><span>Year founded</span></div>
+<div><b class="num" data-to="11">0</b><span>Companies and divisions</span></div>
+<div><b class="num" data-to="5">0</b><span>Business segments</span></div>
+<div><b class="num" data-to="12">0</b><span>Product lines</span></div>
+</div>
+
+<section id="resources">
+<h2 class="rv">Resource center</h2>
+<p class="sub rv">Everything organized by what you are trying to find.</p>
+<div class="rc rv"><div class="tabs" id="tabs" role="tablist"></div><div class="list" id="list"></div></div>
+</section>
+
+<section class="quote" id="quote">
+<div class="qg">
+<div class="rv"><h2>Tell us what you need</h2><p class="sub">One short form, straight to the right sales team. Prefer to talk? Call (912) 375-5174 or write sales@beasleygroup.com.</p><p id="rt"></p></div>
+<form class="rv" id="f">
+<label class="w">Product<select id="sel" required></select></label>
+<label>Quantity or size<input placeholder="For example, 40 mats"></label>
+<label>Delivery location<input placeholder="City and state"></label>
+<label>Your name<input required placeholder="Full name"></label>
+<label>Email or phone<input required placeholder="How can we reach you?"></label>
+<button class="btn dk" type="submit">Send Request</button><p class="w" id="ok" role="status"></p>
+</form></div>
+</section>
+
+<footer>
+<div><a class="logo" href="#top"><i></i>Beasley Group</a><p>351 Ralph Womack Rd., Hazlehurst, GA 31539<br>(912) 375-5174 | sales@beasleygroup.com</p></div>
+<div><p>Products<br>Companies<br>Sustainability</p></div><div><p>About<br>Careers<br>Safety</p></div>
+<p class="note">Design draft by Ahsan Khan. Company facts come from beasleygroup.com. Product illustrations are placeholders for Beasley&rsquo;s real photography and video.</p>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const S=30,iso=(x,y,z)=>[(x-y)*.866*S,(x+y)*.5*S-z*S];
+const sh=(c,d)=>`hsl(${c[0]} ${c[1]}% ${c[2]+d}%)`;
+function box(x,y,z,l,w,h,c){const p=(a,b,d)=>iso(x+a,y+b,z+d).map(n=>n.toFixed(1)).join(" ");
+return `<polygon fill="${sh(c,0)}" points="${p(0,0,h)} ${p(l,0,h)} ${p(l,w,h)} ${p(0,w,h)}"/><polygon fill="${sh(c,-12)}" points="${p(0,w,0)} ${p(l,w,0)} ${p(l,w,h)} ${p(0,w,h)}"/><polygon fill="${sh(c,-24)}" points="${p(l,0,0)} ${p(l,w,0)} ${p(l,w,h)} ${p(l,0,h)}"/>`}
+const jit=b=>[b[0]+rnd()*6-3,b[1],b[2]+rnd()*8-4];
+function mats(n,L,b){let g="";for(let k=0;k<L;k++){let s="";for(let j=0;j<n;j++)s+=k%2?box(j*1.04,0,k*.95,1,n,.9,jit(b)):box(0,j*1.04,k*.95,n,1,.9,jit(b));g+=`<g class="lay" style="--d:${k}">${s}</g>`}return `<svg viewBox="-140 -215 280 375"><g>${g}</g></svg>`}
+function lumber(b){let g="";for(let k=0;k<5;k++){let s="";for(let j=0;j<4;j++)s+=box(0,j*1.28,k*.52,5,1.2,.36,jit(b));g+=`<g class="lay" style="--d:${k}">${s}</g>`}return `<svg viewBox="-150 -110 300 280"><g>${g}</g></svg>`}
+function floor(b){let g="";for(let r=0;r<8;r++){let s="",x=-(r%3)*.8;for(;x<6;x+=2.45)s+=box(Math.max(x,0),r*.58,0,Math.min(2.4,6-Math.max(x,0)+(x<0?x:0)+.01),.54,.14,jit(b));g+=`<g class="lay" style="--d:${r}">${s}</g>`}return `<svg viewBox="-120 -20 290 200"><g>${g}</g></svg>`}
+function pellets(){let s="";for(let i=0;i<300;i++){const x=15+rnd()*270,m=185-150*(1-Math.pow((x-150)/140,2)),y=m+rnd()*(195-m);s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="3.8" transform="rotate(${(rnd()*180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="hsl(${26+rnd()*14|0} 52% ${30+rnd()*22|0}%)" stroke="rgba(18,21,15,.3)" stroke-width=".5"/>`}return `<svg viewBox="0 0 300 210"><g class="lay" style="--d:2">${s}</g></svg>`}
+$("#stage").insertAdjacentHTML("afterbegin",mats(5,6,[27,50,54]));
+const cats=[
+["Mats and Timbers","Heavy-duty crane mats and cross ties for energy transmission, utility and construction work.",["Crane Mats","Cross Ties"],mats(4,4,[26,46,50])],
+["Lumber","Grade lumber, pallet lumber and cants for domestic and export customers.",["Grade Lumber","Pallet Lumber and Cants"],lumber([36,54,64])],
+["Flooring and Veneer","Flooring and veneer, finished and ready to specify.",["Flooring","Veneer"],floor([22,56,46])],
+["Fiber and Energy","Pellets, energy, residuals, shavings, wood flour and cypress mulch.",["Energy","Pellets","Residuals","Shavings","Wood Flour","Cypress Mulch"],pellets()]];
+$("#bento").innerHTML=cats.map(c=>`<article class="tile"><div><h3>${c[0]}</h3><p>${c[1]}</p><ul>${c[2].map(p=>`<li><a data-p="${p}">${p}</a></li>`).join("")}</ul></div><div class="ill">${c[3]}</div></article>`).join("");
+$("#mega").innerHTML=cats.map(c=>`<div><b>${c[0]}</b>${c[2].map(p=>`<a data-p="${p}">${p}</a>`).join("")}</div>`).join("");
+$("#mq").innerHTML=[0,1].map(()=>cats.flatMap(c=>c[2]).map(p=>`<span>${p}</span>`).join("")).join("");
+$("#sel").innerHTML=cats.map(c=>`<optgroup label="${c[0]}">${c[2].map(p=>`<option>${p}</option>`).join("")}</optgroup>`).join("");
+function route(){$("#rt").textContent="Routed to: "+cats.find(c=>c[2].includes($("#sel").value))[0]+" sales team"}
+$("#sel").onchange=route;route();
+document.addEventListener("click",e=>{const a=e.target.closest("[data-p]");if(!a)return;e.preventDefault();$("#sel").value=a.dataset.p;route();$("#quote").scrollIntoView({behavior:"smooth"})});
+$("#f").onsubmit=e=>{e.preventDefault();$("#ok").textContent="Thank you. Your request is on its way to the sales team, and we will respond within one business day.";e.target.reset();route()};
+const seg=[["Land","Owning land and growing timber is where the chain begins, and it gives Beasley Group control of its raw material.","repeating-radial-gradient(circle at 30% 60%,#2f6b44 0 10px,#245437 10px 20px)"],
+["Supply Chain","Timber and materials move through a connected network that keeps mills and customers supplied.","repeating-linear-gradient(115deg,#6a5a3c 0 26px,#5a4b30 26px 30px)"],
+["Mills","Home to the largest hardwood sawmill in the United States, producing lumber, flooring, veneer and more.","repeating-linear-gradient(90deg,#b07a38 0 34px,#9a6a2e 34px 38px)"],
+["Mats and Access","North America\u2019s foremost producer of crane mats and timbers for energy transmission, utility and construction.","repeating-linear-gradient(0deg,#8a6a4a 0 22px,#6f5238 22px 26px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.25) 22px 26px)"],
+["Energy","Pellets and renewable fuels that put wood residuals to productive use.","radial-gradient(circle,#ff7a3a 0 3px,transparent 4px) 0 0/16px 16px,#b8501d"]];
+$("#htrack").innerHTML=seg.map((s,i)=>`<div class="seg" style="--b:${s[2]};--c:#222"><small>${i+1} / 5</small><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+const hs=$("#chain"),tr=$("#htrack");
+function hscroll(){const r=hs.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(hs.offsetHeight-innerHeight),0),1);tr.style.transform=`translateX(${-p*Math.max(tr.scrollWidth-innerWidth,0)}px)`}
+addEventListener("scroll",hscroll,{passive:true});hscroll();
+const rc={"Products":["12 product lines",cats.flatMap(c=>c[2])],"Companies":["11 companies and divisions",["Ashland Mat Co","Beasley Flooring Products","Beasley Forest Products","Beasley Timber Company","Denmark Lumber","Fram Renewable Fuels","Green Power Solutions","Telfair Forest Products","Thompson Hardwoods","Truax Veneer","Wood Fiber Technologies"]],"Sustainability":["Our environmental commitments",["Carbon Footprint","Green Choice"]],"About":["Culture, values and safety",["Associations","Company Culture","Giving Back","Vision and Core Values","Safety","News","Insurance"]],"Careers":["Join the team",["Careers","Current Openings"]]};
+function tab(k){$$("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));const l=$("#list");l.style.animation="none";l.offsetHeight;l.style.animation="";l.innerHTML=rc[k][1].map(n=>`<a href="#quote" ${k==="Products"?`data-p="${n}"`:""}>${n}</a>`).join("")}
+$("#tabs").innerHTML=Object.entries(rc).map(([k,v])=>`<button role="tab" data-k="${k}">${k}<small>${v[0]}</small></button>`).join("");
+$$("#tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.k));tab("Products");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");t.querySelectorAll(".num").forEach(n=>{const to=+n.dataset.to,s=performance.now();(function f(now){const p=Math.min((now-s)/1400,1);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)});io.unobserve(t)}),{threshold:.15});
+$$(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

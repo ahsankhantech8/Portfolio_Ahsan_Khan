@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abiding Savior Lutheran Church — Redesign Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--s1:#e4d9ff;--s2:#ffe6d2;--s3:#b6dcff;--s4:#fff4dc;--t:0;--ink:#2a1f55;--mut:#625a88;--gold:#d99a1c;--gt:#96620a;--gold2:#ffdb8a;--blue:#8b7bff;--rose:#ff9db4;--card:rgba(255,255,255,.58);--line:rgba(42,31,85,.15);--mote:217,150,30;--cloud:rgba(255,255,255,.85);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--s1:#0a0722;--s2:#1c1246;--s3:#111e58;--s4:#3b2a7a;--ink:#f8f1e4;--mut:#b9b4e0;--gt:#ffd98a;--card:rgba(24,18,66,.58);--line:rgba(248,241,228,.17);--mote:255,222,140;--cloud:rgba(140,120,230,.3)}}
+:root[data-theme="dark"]{--s1:#0a0722;--s2:#1c1246;--s3:#111e58;--s4:#3b2a7a;--ink:#f8f1e4;--mut:#b9b4e0;--gt:#ffd98a;--card:rgba(24,18,66,.58);--line:rgba(248,241,228,.17);--mote:255,222,140;--cloud:rgba(140,120,230,.3)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);background:var(--s2)}
+body{color:var(--ink);font:400 17px/1.65 "Nunito Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;font-weight:700}
+a{color:inherit;text-decoration:none}
+#sky{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,color-mix(in srgb,var(--s3) calc(var(--t)*100%),var(--s1)),color-mix(in srgb,var(--s4) calc(var(--t)*100%),var(--s2)))}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--gold2),var(--blue));z-index:60}
+#glow{position:fixed;left:0;top:0;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;background:radial-gradient(circle,rgba(var(--mote),.28),transparent 65%);pointer-events:none;z-index:1}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;gap:16px;padding:12px 5vw;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--s2) 55%,transparent);border-bottom:1px solid var(--line)}
+.logo{font:700 24px "Cormorant Garamond",serif;display:flex;align-items:center;gap:10px;margin-right:auto;white-space:nowrap}
+.cross{position:relative;width:14px;height:20px;flex:none;filter:drop-shadow(0 0 6px var(--gold2));animation:glw 3s ease-in-out infinite}
+.cross:before,.cross:after{content:"";position:absolute;background:var(--gold);border-radius:2px}
+.cross:before{left:5.5px;top:0;width:3px;height:20px}.cross:after{left:0;top:6px;width:14px;height:3px}
+.cross.xl{transform:scale(2.6);margin:16px auto 38px}
+@keyframes glw{50%{filter:drop-shadow(0 0 16px var(--gold2))}}
+nav a.l{font-size:15px;color:var(--mut);position:relative;white-space:nowrap}
+nav a.l:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:.3s}
+nav a.l:hover{color:var(--ink)}nav a.l:hover:after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:700 16px "Nunito Sans",sans-serif;padding:14px 28px;border-radius:99px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c00;transition:box-shadow .3s,transform .15s;position:relative;overflow:hidden;white-space:nowrap}
+.btn:hover{box-shadow:0 10px 34px -4px rgba(var(--mote),.85)}
+.btn:active{transform:scale(.95)}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.g:hover{box-shadow:none;border-color:var(--gold)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+#tg,#lg{background:none;border:1px solid var(--line);color:var(--ink);height:38px;border-radius:99px;cursor:pointer;font:700 13px "Nunito Sans",sans-serif;transition:.3s}
+#tg{width:38px;font-size:16px}#tg:hover{transform:rotate(180deg)}
+#lg{padding:0 14px}#lg:hover{background:var(--gold);color:#2a1c00;border-color:var(--gold)}
+.hero{position:relative;min-height:calc(100vh - 70px);display:flex;align-items:flex-start;justify-content:center;text-align:center;padding:clamp(34px,7vh,72px) 5vw 120px;overflow:hidden}
+.rays{position:absolute;left:50%;top:-70vmax;width:160vmax;height:160vmax;margin-left:-80vmax;background:repeating-conic-gradient(rgba(var(--mote),.22) 0 5deg,transparent 5deg 16deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 58%);mask-image:radial-gradient(circle,#000 0,transparent 58%);animation:spin 140s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.clouds{position:absolute;inset:0;pointer-events:none}
+.cloud{position:absolute;left:-360px;height:96px;border-radius:99px;background:var(--cloud);filter:blur(24px);animation:drift linear infinite}
+@keyframes drift{to{transform:translateX(calc(100vw + 720px))}}
+.hc{position:relative;z-index:2;max-width:880px}
+.tag{display:inline-block;padding:6px 18px;border:1px solid var(--line);border-radius:99px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);background:var(--card);margin-bottom:22px;backdrop-filter:blur(8px)}
+h1{font-size:clamp(46px,8.5vw,100px);font-weight:700}
+h1 span{display:inline-block;animation:up 1s cubic-bezier(.2,.9,.2,1) both}
+h1 em{font-style:italic;color:var(--gold);text-shadow:0 0 30px rgba(var(--mote),.6)}
+@keyframes up{from{opacity:0;transform:translateY(50%) scale(.96);filter:blur(8px)}}
+.hero p{max-width:600px;margin:24px auto 32px;color:var(--mut);font-size:19px}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cue{position:absolute;bottom:22px;left:50%;width:24px;height:40px;border:2px solid var(--line);border-radius:14px;transform:translateX(-50%)}
+.cue:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:sc 1.6s infinite}
+@keyframes sc{to{transform:translateY(14px);opacity:0}}
+section{padding:100px 5vw;max-width:1200px;margin:auto}
+h2{font-size:clamp(38px,5.5vw,68px);margin-bottom:16px}
+.lead{color:var(--mut);max-width:620px;font-size:19px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.9,.2,1)}
+.rv.in{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:44px}
+.card{position:relative;padding:32px;border-radius:24px;background:var(--card);border:1px solid var(--line);cursor:pointer;overflow:hidden;transition:transform .2s ease-out,border-color .3s;backdrop-filter:blur(10px);text-align:left;color:inherit;font:inherit}
+.card.arch{border-radius:130px 130px 24px 24px;padding-top:58px;text-align:center}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(var(--mote),.28),transparent 70%);opacity:0;transition:.3s}
+.card:hover{border-color:var(--gold)}.card:hover:before{opacity:1}
+.card .ic{font-size:36px;display:block;margin-bottom:12px;transition:transform .4s;position:relative}
+.card:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.card h3{font-size:30px;margin-bottom:8px;position:relative}
+.card p,.card small{color:var(--mut);font-size:16px;position:relative;display:block}
+.card .m{display:inline-block;margin-top:14px;font-weight:700;color:var(--gold);position:relative}
+.card .m:after{content:" →";transition:.3s;display:inline-block}
+.card:hover .m:after{transform:translateX(6px)}
+.sl{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;margin-top:38px}
+.sl .card{min-width:290px;scroll-snap-align:start}
+.two{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:56px;align-items:center}
+.win{position:relative;aspect-ratio:3/4;border-radius:999px 999px 26px 26px;border:3px solid var(--gold);background:linear-gradient(160deg,rgba(var(--mote),.55),rgba(91,143,214,.5) 55%,rgba(255,255,255,.3));overflow:hidden;box-shadow:0 0 60px -10px rgba(var(--mote),.7)}
+.win:before,.win:after{content:"";position:absolute;background:#fff;left:50%;top:50%;border-radius:4px;transform:translate(-50%,-50%);box-shadow:0 0 30px 6px rgba(255,255,255,.8)}
+.win:before{width:10px;height:46%}.win:after{width:30%;height:10px;top:42%}
+.win i{position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);animation:sh 5s ease-in-out infinite}
+@keyframes sh{40%,100%{transform:translateX(120%)}}
+.cta{text-align:center;border-radius:40px;margin:0 5vw 80px;max-width:none;padding:90px 5vw;background:linear-gradient(135deg,#1f2a4d,#41508f);color:#fff7e3;position:relative;overflow:hidden}
+.cta .lead{color:#d9deef;margin:0 auto 30px}
+.cta:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(245,207,114,.5),transparent 65%);left:var(--cx,20%);top:var(--cy,-40%);transition:.4s ease-out}
+.cta>*{position:relative}
+footer{padding:36px 5vw 50px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+#md{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(8,10,30,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.3s}
+#md.open{opacity:1;pointer-events:auto}
+#mb{position:relative;width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--s2);border:1px solid var(--line);border-radius:28px;padding:38px;transform:translateY(40px) scale(.94);transition:.4s cubic-bezier(.2,1.2,.3,1);box-shadow:0 0 80px -10px rgba(var(--mote),.6)}
+#md.open #mb{transform:none}
+#mb h3{font-size:36px;margin-bottom:10px}#mb p{color:var(--mut);margin-bottom:18px}
+#x{position:absolute;right:16px;top:14px;background:none;border:0;font-size:26px;color:var(--ink);cursor:pointer;transition:transform .3s}#x:hover{transform:rotate(90deg)}
+input,select,textarea{width:100%;padding:13px 16px;margin-bottom:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold)}
+#toast{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;max-width:320px;padding:18px 44px 18px 20px;border-radius:20px;background:#1f2a4d;color:#fff7e3;box-shadow:0 20px 50px -10px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .6s cubic-bezier(.2,1.2,.3,1);font-size:15px}
+#toast.show{transform:none}#toast button{position:absolute;right:12px;top:8px;background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
+#sky{overflow:hidden}
+#sky .ab{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:fl 24s ease-in-out infinite alternate}
+.a1{width:55vmax;height:55vmax;left:-15vmax;top:-10vmax;background:#b9a8ff}
+.a2{width:45vmax;height:45vmax;right:-12vmax;top:20vh;background:#ffb3c6;animation-duration:30s!important}
+.a3{width:50vmax;height:50vmax;left:20vw;bottom:-25vmax;background:#ffdc8f;animation-duration:36s!important}
+@keyframes fl{to{transform:translate(8vmax,6vmax) scale(1.2)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #sky .ab{opacity:.3}}
+:root[data-theme="dark"] #sky .ab{opacity:.3}
+.rw{position:absolute;left:50%;top:-6%;width:min(96vmin,820px);aspect-ratio:1;transform:translate(calc(-50% + var(--px,0px)),var(--py,0px));opacity:.55;pointer-events:none;transition:transform .3s ease-out}
+.rw svg{width:100%;height:100%}
+.waves{position:absolute;left:0;right:0;bottom:-2px;height:120px;pointer-events:none;overflow:hidden}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:wv 18s linear infinite}
+.waves .w2{animation-duration:11s;animation-direction:reverse;opacity:.65}
+.waves path{fill:var(--cloud)}
+@keyframes wv{to{transform:translateX(-50%)}}
+h1 em{display:inline-block;filter:drop-shadow(0 0 16px rgba(var(--mote),.55));text-shadow:none}
+h1 em span{background:linear-gradient(100deg,var(--gold) 20%,#fff0b0 42%,var(--rose) 58%,var(--gold) 80%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:up 1s cubic-bezier(.2,.9,.2,1) both,shim 6s linear infinite}
+@keyframes shim{to{background-position:220% center}}
+.rv{opacity:0;translate:0 40px;transform:none;filter:blur(10px);transition:opacity .9s,translate .9s cubic-bezier(.2,.9,.2,1),filter .9s}
+.rv.in{opacity:1;translate:none;transform:none;filter:none}
+.card.rv{transition:opacity .9s,translate .9s cubic-bezier(.2,.9,.2,1),filter .9s,transform .2s ease-out,border-color .3s}
+.card .m{color:var(--gt)}
+.card .rip{background:radial-gradient(circle,rgba(var(--mote),.6),rgba(139,123,255,.28) 55%,transparent 70%)}
+.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-120%)}
+.btn:hover:before{transform:translateX(120%);transition:transform .7s}
+#bar{background:linear-gradient(90deg,var(--gold2),var(--rose),var(--blue))}
+.win{background:linear-gradient(160deg,rgba(var(--mote),.6),rgba(139,123,255,.5) 55%,rgba(255,157,180,.4))}
+.cta{background:linear-gradient(135deg,#2a1f55,#5b3fae 55%,#c9709a)}
+#toast{background:#2a1f55}
+@media(max-width:860px){nav a.l{display:none}#glow{display:none}.two{grid-template-columns:1fr;gap:34px}.win{max-width:240px;margin:auto}}
+@media(max-width:520px){nav .btn{padding:10px 16px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="sky"><i class="ab a1"></i><i class="ab a2"></i><i class="ab a3"></i></div><canvas id="fx"></canvas><div id="bar"></div><div id="glow"></div>
+
+<nav>
+  <a class="logo" href="#top"><span class="cross"></span>Abiding Savior</a>
+  <a class="l" href="#worship" data-i18n="nv1"></a><a class="l" href="#sermons" data-i18n="nv2"></a><a class="l" href="#fellowship" data-i18n="nv3"></a><a class="l" href="#pastor" data-i18n="nv4"></a>
+  <button id="lg" aria-label="Language">ES</button>
+  <button id="tg" aria-label="Toggle theme">◐</button>
+  <button class="btn mag" data-open="visit" data-i18n="nvj"></button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="rays"></div><div class="rw"></div>
+  <div class="clouds"><i class="cloud" style="top:12%;width:340px;animation-duration:70s"></i><i class="cloud" style="top:38%;width:260px;animation-duration:95s;animation-delay:-40s"></i><i class="cloud" style="top:64%;width:400px;animation-duration:120s;animation-delay:-80s"></i></div>
+  <div class="hc">
+    <div class="cross xl"></div>
+    <span class="tag" data-i18n="tag"></span>
+    <h1 id="h1"></h1>
+    <p data-i18n="hp"></p>
+    <div class="row"><button class="btn mag" data-open="visit" data-i18n="hb1"></button><a class="btn g mag" href="#sermons" data-i18n="hb2"></a></div>
+  </div>
+  <div class="waves"><svg class="w1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path/></svg><svg class="w2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path/></svg></div><div class="cue"></div>
+</header>
+
+<section id="worship">
+  <h2 class="rv" data-i18n="wh"></h2>
+  <p class="lead rv" data-i18n="wl"></p>
+  <div class="grid">
+    <button class="card arch rv" data-open="w1"><span class="ic">☀️</span><h3 data-i18n="w1t"></h3><p data-i18n="w1p"></p><span class="m" data-i18n="more"></span></button>
+    <button class="card arch rv" data-open="w2"><span class="ic">🌙</span><h3 data-i18n="w2t"></h3><p data-i18n="w2p"></p><span class="m" data-i18n="more"></span></button>
+    <button class="card arch rv" data-open="w3"><span class="ic">📖</span><h3 data-i18n="w3t"></h3><p data-i18n="w3p"></p><span class="m" data-i18n="more"></span></button>
+  </div>
+</section>
+
+<section id="sermons">
+  <h2 class="rv" data-i18n="sh"></h2>
+  <p class="lead rv" data-i18n="sl"></p>
+  <div class="sl">
+    <button class="card rv" data-open="s4"><small data-i18n="s4r"></small><h3 data-i18n="s4t"></h3><span class="m" data-i18n="listen"></span></button>
+    <button class="card rv" data-open="s1"><small data-i18n="s1r"></small><h3 data-i18n="s1t"></h3><span class="m" data-i18n="listen"></span></button>
+    <button class="card rv" data-open="s2"><small data-i18n="s2r"></small><h3 data-i18n="s2t"></h3><span class="m" data-i18n="listen"></span></button>
+    <button class="card rv" data-open="s3"><small data-i18n="s3r"></small><h3 data-i18n="s3t"></h3><span class="m" data-i18n="listen"></span></button>
+  </div>
+</section>
+
+<section id="fellowship">
+  <h2 class="rv" data-i18n="fh"></h2>
+  <p class="lead rv" data-i18n="fl"></p>
+  <div class="grid">
+    <button class="card rv" data-open="f1"><span class="ic">🎈</span><h3 data-i18n="f1t"></h3><p data-i18n="f1p"></p><span class="m" data-i18n="more"></span></button>
+    <button class="card rv" data-open="f2"><span class="ic">🍽️</span><h3 data-i18n="f2t"></h3><p data-i18n="f2p"></p><span class="m" data-i18n="more"></span></button>
+    <button class="card rv" data-open="pray"><span class="ic">🙏</span><h3 data-i18n="f3t"></h3><p data-i18n="f3p"></p><span class="m" data-i18n="send"></span></button>
+  </div>
+</section>
+
+<section id="pastor">
+  <div class="two">
+    <div class="win rv"><i></i></div>
+    <div class="rv">
+      <h2 data-i18n="ph"></h2>
+      <p class="lead" data-i18n="pl" style="margin-bottom:26px"></p>
+      <button class="btn g mag" data-open="pray" data-i18n="pb"></button>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <h2 class="rv" data-i18n="ch"></h2>
+  <p class="lead rv" data-i18n="cl"></p>
+  <button class="btn mag" data-open="visit" data-i18n="nvj"></button>
+</section>
+<footer><div data-i18n="ft"></div><div style="margin-top:6px">599 S. Westgate Drive · Weslaco, Texas 78596 · 956-968-5228 · pastor@abidingsaviorwels.com</div></footer>
+
+<div id="md"><div id="mb"><button id="x" aria-label="Close">×</button><div id="mc"></div></div></div>
+<div id="toast"><span data-i18n="toast"></span><button aria-label="Close">×</button></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const D={en:{nv1:'Worship',nv2:'Sermons',nv3:'Fellowship',nv4:'Pastor',nvj:'Plan your visit',tag:'Weslaco, Texas · WELS',
+h1:'Find your way back to <em>Jesus</em>.',hp:'Abiding Savior Lutheran Church serves the communities of the Rio Grande Valley with the Gospel in Word and Sacrament.',hb1:'Plan your visit',hb2:'Hear a sermon',more:'Learn more',listen:'Listen',send:'Send a request',
+wh:'Worship with us',wl:'Come as you are. Everyone is welcome to learn about Jesus.',
+w1t:'Sunday worship',w1p:'10:00 a.m. April–November<br>8:00 & 10:30 a.m. December–March',w1d:'Join us on Sundays. Summer schedule (April–November): 10:00 a.m. Winter schedule (December–March): 8:00 and 10:30 a.m.',
+w2t:'Saturday worship',w2p:'4:00 p.m.',w2d:"Can't make it on Sunday? Join us for worship on Saturday at 4:00 p.m.",
+w3t:'Learn & grow',w3p:'Pre-K school and Christian education',w3d:'Abiding Savior offers a Pre-K school and Christian education for the whole family.',
+sh:'Latest sermons',sl:'Recent messages from Abiding Savior. Tap one to listen.',sd:'Listen to this message and more on the church’s Latest Sermons page.',so:'Open Latest Sermons',
+s1t:'Look Up to See Your King',s1r:'Zechariah 9:9-10',s2t:'Quench Your Thirst with Living Water',s2r:'John 4:7-26',s3t:'We Have Spirit Security',s3r:'Romans 8:11-19',s4t:'It Is Finished',s4r:'Lent & Holy Week 2026 · Zechariah',
+fh:'Life together',fl:'Faith is lived in community. There is a place for you and your family.',
+f1t:"Children's events",f1p:'VBS and Easter for Kids',f1d:"Register your children for events like VBS and Easter for Kids using the contact form.",
+f2t:'Fellowship lunches',f2p:'Neighbors gathered around a table',f2d:'Friends and neighbors gather for lunch at local cafes around the community.',
+f3t:'Prayer requests',f3p:'We would be honored to pray with you.',
+ph:'Meet Pastor Wagenknecht',pl:'Pastor Steven (Esteban) Wagenknecht has served at Abiding Savior since June 2012. Before Weslaco, he served in Latin American missions in Mexico, Cuba and Puerto Rico, and in congregations in Boise, Idaho and Casa Grande, Arizona.',pb:'Send a message',
+ch:'There is a seat for you.',cl:'Our mission is helping people find their way back to Jesus.',ft:'Abiding Savior Lutheran Church (WELS) · Redesign concept for presentation',
+toast:'<b>Join us this Sunday.</b><br>Everyone is welcome at Abiding Savior.',
+vt:'Plan your visit',vp:"We'd love to meet you. Here is how to find us:",dir:'Get directions',
+jt:'Prayer & contact',jp:'Send a prayer request or a message to Pastor Wagenknecht.',jn:'Your name',je:'Email address',jm:'Your message',jb:'Send',tyt:'Thank you! 🙏',typ:'Your message is on its way. (Demo only: nothing was sent.)'},
+es:{nv1:'Adoración',nv2:'Sermones',nv3:'Comunidad',nv4:'Pastor',nvj:'Visítanos',tag:'Weslaco, Texas · WELS',
+h1:'Encuentra el camino de regreso a <em>Jesús</em>.',hp:'La Iglesia Luterana Abiding Savior sirve a las comunidades del Valle del Río Grande con el Evangelio en Palabra y Sacramento.',hb1:'Visítanos',hb2:'Escucha un sermón',more:'Saber más',listen:'Escuchar',send:'Enviar petición',
+wh:'Adora con nosotros',wl:'Ven tal como eres. Todos son bienvenidos a conocer a Jesús.',
+w1t:'Culto dominical',w1p:'10:00 a.m. de abril a noviembre<br>8:00 y 10:30 a.m. de diciembre a marzo',w1d:'Acompáñanos los domingos. Horario de verano (abril–noviembre): 10:00 a.m. Horario de invierno (diciembre–marzo): 8:00 y 10:30 a.m.',
+w2t:'Culto del sábado',w2p:'4:00 p.m.',w2d:'¿No puedes venir el domingo? Acompáñanos a adorar el sábado a las 4:00 p.m.',
+w3t:'Aprende y crece',w3p:'Escuela Pre-K y educación cristiana',w3d:'Abiding Savior ofrece una escuela Pre-K y educación cristiana para toda la familia.',
+sh:'Últimos sermones',sl:'Mensajes recientes de Abiding Savior. Toca uno para escucharlo.',sd:'Escucha este mensaje y más en la página de Últimos Sermones de la iglesia.',so:'Abrir Últimos Sermones',
+s1t:'Mira hacia arriba para ver a tu Rey',s1r:'Zacarías 9:9-10',s2t:'Sacia tu sed con el agua viva',s2r:'Juan 4:7-26',s3t:'Tenemos seguridad en el Espíritu',s3r:'Romanos 8:11-19',s4t:'Consumado es',s4r:'Cuaresma y Semana Santa 2026 · Zacarías',
+fh:'Vida en comunidad',fl:'La fe se vive en comunidad. Hay un lugar para ti y para tu familia.',
+f1t:'Eventos para niños',f1p:'Escuela Bíblica y Pascua para niños',f1d:'Inscribe a tus hijos en eventos como la Escuela Bíblica de Vacaciones y Pascua para niños mediante el formulario de contacto.',
+f2t:'Almuerzos de compañerismo',f2p:'Vecinos reunidos alrededor de una mesa',f2d:'Amigos y vecinos se reúnen a almorzar en cafés de la comunidad.',
+f3t:'Peticiones de oración',f3p:'Será un honor orar contigo.',
+ph:'Conoce al Pastor Wagenknecht',pl:'El Pastor Steven (Esteban) Wagenknecht sirve en Abiding Savior desde junio de 2012. Antes de llegar a Weslaco, sirvió en misiones de América Latina en México, Cuba y Puerto Rico, y en congregaciones en Boise, Idaho y Casa Grande, Arizona.',pb:'Enviar un mensaje',
+ch:'Hay un lugar para ti.',cl:'Nuestra misión es ayudar a las personas a encontrar el camino de regreso a Jesús.',ft:'Iglesia Luterana Abiding Savior (WELS) · Concepto de rediseño para presentación',
+toast:'<b>Acompáñanos este domingo.</b><br>Todos son bienvenidos en Abiding Savior.',
+vt:'Visítanos',vp:'Nos encantaría conocerte. Así puedes encontrarnos:',dir:'Cómo llegar',
+jt:'Oración y contacto',jp:'Envía una petición de oración o un mensaje al Pastor Wagenknecht.',jn:'Tu nombre',je:'Correo electrónico',jm:'Tu mensaje',jb:'Enviar',tyt:'¡Gracias! 🙏',typ:'Tu mensaje va en camino. (Solo demostración: no se envió nada.)'}};
+const I={w1:'☀️',w2:'🌙',w3:'📖',s1:'👑',s2:'💧',s3:'🕊️',s4:'✝️',f1:'🎈',f2:'🍽️'};
+let L='en';
+function splitH1(){const h=$('#h1');h.innerHTML=D[L].h1;let i=0;(function w(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const s=document.createElement('span');s.textContent=t;s.style.animationDelay=(i++*.08+.05)+'s';f.append(s)});c.replaceWith(f)}else w(c)})})(h)}
+function setLang(l){L=l;document.documentElement.lang=l;$$('[data-i18n]').forEach(e=>e.innerHTML=D[l][e.dataset.i18n]);splitH1();$('#lg').textContent=l==='en'?'ES':'EN'}
+setLang('en');
+$('#lg').onclick=()=>setLang(L==='en'?'es':'en');
+$('#tg').onclick=()=>{const d=document.documentElement;d.dataset.theme=getComputedStyle(d).getPropertyValue('--ink').trim().startsWith('#f')?'light':'dark'};
+// scroll
+let toastShown=false;
+function onScroll(){const h=document.documentElement,sc=h.scrollTop/Math.max(1,h.scrollHeight-innerHeight);
+  $('#bar').style.width=sc*100+'%';h.style.setProperty('--t',sc.toFixed(3));
+  $('.clouds').style.transform=`translateY(${h.scrollTop*.3}px)`;
+  if(sc>.3&&!toastShown){toastShown=true;setTimeout(()=>$('#toast').classList.add('show'),300);setTimeout(()=>$('#toast').classList.remove('show'),9000)}}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#toast button').onclick=()=>$('#toast').classList.remove('show');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.1+'s';io.observe(e)});
+// pointer
+let gx=0,gy=0,tx=0,ty=0,lt=0;
+$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='');
+  b.addEventListener('click',e=>{const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(s);setTimeout(()=>s.remove(),600)})});
+$$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform=`perspective(800px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+$('#cta').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--cx',(e.clientX-r.left-260)+'px');e.currentTarget.style.setProperty('--cy',(e.clientY-r.top-260)+'px')});
+// living light: ripples, lanterns, doves, feathers
+const cv=$('#fx'),g=cv.getContext('2d');let W,H,rp=[],ln=[],fe=[],dv=[],mp=[],ang=0;tx=ty=-999;
+const VIO='139,123,255',ROSE='255,157,180',rw=$('.rw');
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<55;i++)mp.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.8,v:Math.random()*.3+.08,ph:Math.random()*6});
+for(let i=0;i<7;i++)dv.push({x:Math.random()*innerWidth,y:innerHeight*(.08+Math.random()*.5),vx:(Math.random()<.5?-1:1)*(.5+Math.random()*.7),ph:Math.random()*6,s:.7+Math.random()*.6,oy:Math.random()*6});
+function lantern(x,y,amb){if(ln.length<26)ln.push({x,y,vy:-(.4+Math.random()*.4),ph:Math.random()*6,s:8+Math.random()*7,a:amb?1:.3,h:28+Math.random()*24,amb})}
+for(let i=0;i<7;i++)lantern(Math.random()*innerWidth,innerHeight*(.3+Math.random()*.7),1);
+function burst(x,y){[['m',0],[VIO,-14],[ROSE,-28]].forEach(([c,d])=>rp.push({x,y,r:d,max:270,c,w:3}));lantern(x,y);
+  for(let i=0;i<6;i++)fe.push({x,y,vx:(Math.random()-.5)*3,vy:-Math.random()*2.5-1,r:Math.random()*6,vr:(Math.random()-.5)*.1,l:1,s:3+Math.random()*3,ph:Math.random()*6})}
+document.addEventListener('click',e=>burst(e.clientX,e.clientY));
+let lx=0,ly=0;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;const n=performance.now();
+  if(!RM&&n-lt>110&&Math.hypot(tx-lx,ty-ly)>30){lt=n;lx=tx;ly=ty;if(rp.length<40)rp.push({x:tx,y:ty,r:0,max:58,c:'m',w:1.6})}
+  rw.style.setProperty('--px',((tx/innerWidth-.5)*-36)+'px');rw.style.setProperty('--py',((ty/innerHeight-.5)*-24)+'px')});
+function ink(el,e,k){const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*k,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;el.append(s);setTimeout(()=>s.remove(),700)}
+$$('.card').forEach(c=>{c.addEventListener('click',e=>ink(c,e,1.4));c.addEventListener('pointerenter',e=>ink(c,e,.7))});
+(()=>{let s='<svg viewBox="-100 -100 200 200"><defs><radialGradient id="rg"><stop offset="0" stop-color="#ffdb8a" stop-opacity=".55"/><stop offset="1" stop-color="#8b7bff" stop-opacity=".2"/></radialGradient></defs><g fill="url(#rg)" stroke="#d99a1c" stroke-width=".7" stroke-opacity=".75">';
+  for(let i=0;i<12;i++)s+=`<ellipse rx="13" ry="34" cy="-56" transform="rotate(${i*30})"/><ellipse rx="6" ry="16" cy="-28" transform="rotate(${i*30+15})" fill="none"/>`;
+  rw.innerHTML=s+'<circle r="95" fill="none"/><circle r="40" fill="none"/><circle r="12"/></g></svg>'})();
+function wave(a,p,ph){let d='M0,120';for(let x=0;x<=2400;x+=30)d+=`L${x},${(60+a*Math.sin(x/1200*Math.PI*2*p+ph)).toFixed(1)}`;return d+'L2400,120Z'}
+$('.w1 path').setAttribute('d',wave(16,2,0));$('.w2 path').setAttribute('d',wave(12,3,1.5));
+function drawLantern(l){const s=l.s,x=l.x+Math.sin(l.ph)*10,y=l.y,gr=g.createRadialGradient(x,y,0,x,y,s*4);
+  gr.addColorStop(0,`hsla(${l.h},100%,65%,${.55*l.a})`);gr.addColorStop(1,`hsla(${l.h},100%,65%,0)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,s*4,0,7);g.fill();
+  g.fillStyle=`hsla(${l.h},95%,58%,${.95*l.a})`;g.beginPath();g.moveTo(x-s*.6,y-s);g.lineTo(x+s*.6,y-s);g.lineTo(x+s*.85,y+s);g.lineTo(x-s*.85,y+s);g.closePath();g.fill();
+  g.fillStyle=`rgba(255,250,220,${.9*l.a})`;g.beginPath();g.ellipse(x,y+s*.15,s*.25,s*.5,0,0,7);g.fill()}
+function dove(d,a,m){const f=Math.sin(d.ph),k=d.s;g.save();g.translate(d.x,d.y);g.scale(d.vx<0?-1:1,1);g.shadowColor=`rgba(${m},.9)`;g.shadowBlur=14;g.fillStyle=`rgba(255,255,255,${a})`;
+  g.beginPath();g.ellipse(0,0,10*k,4*k,0,0,7);g.fill();g.beginPath();g.ellipse(9*k,-2*k,3*k,2.4*k,0,0,7);g.fill();
+  g.beginPath();g.moveTo(-3*k,0);g.quadraticCurveTo(-10*k,-18*k*f-2,-22*k,-9*k*f);g.quadraticCurveTo(-9*k,-3*k*f,5*k,0);g.fill();
+  g.beginPath();g.moveTo(-14*k,0);g.lineTo(-22*k,2*k);g.lineTo(-13*k,3*k);g.fill();g.restore()}
+function feather(f,m){g.save();g.translate(f.x,f.y);g.rotate(f.r);g.fillStyle=`rgba(255,255,255,${f.l*.9})`;g.strokeStyle=`rgba(${m},${f.l*.7})`;g.lineWidth=1;g.beginPath();g.ellipse(0,0,f.s*3,f.s*.9,0,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(-f.s*3,0);g.lineTo(f.s*3,0);g.stroke();g.restore()}
+(function loop(){g.clearRect(0,0,W,H);const m=getComputedStyle(document.documentElement).getPropertyValue('--mote').trim(),da=Math.max(0,1-scrollY/(innerHeight*1.1));
+  gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;$('#glow').style.transform=`translate(${gx}px,${gy}px)`;
+  ang+=.04;rw.firstChild.style.transform=`rotate(${ang+scrollY*.04}deg)`;
+  mp.forEach(p=>{if(!RM)p.y-=p.v;p.ph+=.03;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}g.fillStyle=`rgba(${m},${.3+.3*Math.sin(p.ph)})`;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()});
+  ln=ln.filter(l=>{if(!RM)l.y+=l.vy;l.ph+=.02;l.a=Math.min(1,l.a+.02);if(l.amb&&l.y<-60){l.y=H+60;l.x=Math.random()*W}return l.y>-80});ln.forEach(drawLantern);
+  dv.forEach(d=>{const dx=d.x-tx,dy=d.y-ty,q=Math.hypot(dx,dy);let fl=1;if(q<170&&q>1){d.x+=dx/q*3;d.y+=dy/q*3;fl=2.4}if(!RM)d.x+=d.vx;d.y+=Math.sin(d.ph*.5+d.oy)*.4;d.ph+=.14*fl;if(d.x>W+40)d.x=-40;if(d.x<-40)d.x=W+40;if(da>.03)dove(d,da,m)});
+  fe=fe.filter(f=>(f.l-=.006)>0);fe.forEach(f=>{f.ph+=.05;f.vy+=.03;f.vy*=.985;f.x+=f.vx+Math.sin(f.ph)*.8;f.y+=f.vy;f.vx*=.98;f.r+=f.vr;feather(f,m)});
+  rp=rp.filter(r=>(r.r+=r.max>100?5.5:1.6)<r.max);rp.forEach(r=>{if(r.r<0)return;g.strokeStyle=`rgba(${r.c==='m'?m:r.c},${.75*(1-r.r/r.max)})`;g.lineWidth=r.w*(1-r.r/r.max)+.4;g.beginPath();g.arc(r.x,r.y,r.r,0,7);g.stroke()});
+  requestAnimationFrame(loop)})();
+// modal
+const md=$('#md'),mc=$('#mc'),SU='https://www.abidingsaviorwels.com/latest-sermons.html';
+function open(k){const t=D[L];
+  if(k==='pray'){mc.innerHTML=`<h3>${t.jt}</h3><p>${t.jp}</p><input placeholder="${t.jn}"><input type="email" placeholder="${t.je}"><textarea rows="3" placeholder="${t.jm}"></textarea><button class="btn" id="go" style="width:100%;justify-content:center">${t.jb}</button>`;
+    $('#go').onclick=()=>{mc.innerHTML=`<h3>${t.tyt}</h3><p>${t.typ}</p>`;burst(innerWidth/2,innerHeight/2);setTimeout(close,2600)}}
+  else if(k==='visit'){mc.innerHTML=`<div style="font-size:44px">⛪</div><h3>${t.vt}</h3><p>${t.vp}</p><p><b style="color:var(--ink)">599 S. Westgate Drive<br>Weslaco, Texas 78596</b><br>956-968-5228<br>pastor@abidingsaviorwels.com</p><p>${t.w1p}<br>${t.w2t}: ${t.w2p}</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=599+S+Westgate+Dr+Weslaco+TX+78596">${t.dir}</a>`}
+  else if(/^s\d$/.test(k)){mc.innerHTML=`<div style="font-size:44px">${I[k]}</div><h3>${t[k+'t']}</h3><p><b style="color:var(--gold)">${t[k+'r']}</b><br>${t.sd}</p><a class="btn" target="_blank" rel="noopener" href="${SU}">${t.so}</a>`}
+  else{mc.innerHTML=`<div style="font-size:44px">${I[k]}</div><h3>${t[k+'t']}</h3><p>${t[k+'d']}</p><button class="btn" id="vb">${t.nvj}</button>`;$('#vb').onclick=()=>open('visit')}
+  md.classList.add('open')}
+function close(){md.classList.remove('open')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open);if(e.target===md||e.target.id==='x')close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body>
+</html>
